@@ -1,5 +1,6 @@
-Provides a simple file loader using an HTML input element. Can also read files on server-side.
-Has the ability to create a file input, if one is not provided.
+The ISL File Loader is a separate module that provides a simple file loader using an HTML input element, or loads local files using the Fetch API.
+Has the ability to create a file input, if one is not provided.  
+
 ## Loading From HTML Input
 First, create a new `ISLFileLoader` object. This will be the file reader.
 
