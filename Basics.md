@@ -1,5 +1,3 @@
-# Basics
-
 ## General Syntax
 ISL is an assembly-like interpreted language, so each line is its own statement, and is executed independently.  
 The general syntax for any statement is   
