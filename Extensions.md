@@ -98,6 +98,7 @@ For example, the previous extension's class and constructor may be:
 ```js
 class MultiplierExtension extends ISLExtension{
   constructor(interpreter){
+    super("multiplier")
     this.interpreter = interpreter;
     this.addKeyword(/* ... */){
       /* keyword functionality */
