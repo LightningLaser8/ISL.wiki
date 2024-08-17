@@ -9,22 +9,22 @@ The best way to learn this, is by example, so this section will create a new ext
 First, create a new `.js` file, and open it in an IDE of your choice. We'll call it `multiplier.js`.
 Creating an extension requires the `ISLExtension` class from module `core\extensions`, so, first, import `ISLExtension` from the `core` module of ISL.
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 ```
 Now, instantiate `ISLExtension` as a constant. `ISLExtension` takes one parameter, `identifier`, which will be used to identify it. We will be using `multiplier` as the identifier.
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 ```
 Now we have a blank extension. Time to add a variable, using the `ISLExtension.addVariable()` method:
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 ext.addVariable("multi", 1);
 ```
 The extension now has a variable: `multi`, with a default value of `1`. However, it's pretty useless right now, so let's add a keyword to change it, using the `ISLExtension.addKeyword()` method.
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 ext.addVariable("multi", 1);
 ext.addKeyword("mult", function(interpreter, labels, newMult){/* Now what?*/});
@@ -33,7 +33,7 @@ The callback is sent the current labels of the keyword as an array in the second
 But, there's a problem! `ISLInterpreter` has no method to access global variables, and they're private properties!
 To get around this, `ISLExtension.addVariable()` returns the variable made, so the code becomes
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 let multi = ext.addVariable("multi", 1);
 ext.addKeyword("multiplier",
@@ -45,7 +45,7 @@ ext.addKeyword("multiplier",
 Now, our extension has the keyword `multiplier`, which takes one argument: `newMult`, the new multiplier. Any interpreter with this extension will now read `multiplier 4` as "set the global variable `multi`'s value to `4`".  
 Now, let's give the extension some actual functionality. As this is an example, we'll keep it simple, but there's no real limit to how much you can add.
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 let multi = ext.addVariable("multi", 1);
 ext.addKeyword("multiplier",
@@ -62,7 +62,7 @@ ext.addKeyword("mult",
 The keyword `mult` will multiply a variable's value by the stored multiplier, `multi`.  
 Now, it's time to export the new extension. We'll use `export default` to keep imports nice and concise, and as we're exporting only one thing.
 ```js
-import ISLExtension from "./isl/core/extensions.js";
+import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 let multi = ext.addVariable("multi", 1);
 ext.addKeyword("multiplier",
