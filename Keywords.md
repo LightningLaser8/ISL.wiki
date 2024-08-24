@@ -525,82 +525,13 @@ non-destructive restart
 ```
 
 ## Prompting / Text Input
-`webprompt` Opens the browser's default prompt popup, and assigns a variable to the input.  
+`popup-input` Opens the browser's default prompt popup, and assigns a variable to the input.  
+`webprompt` is no longer supported.
 ### Syntax
-`webprompt <variable> <prompt>`  
+`popup-input <variable> <prompt>`  
 Opens a popup with the given text to give input. Once the input has been processed, sets the variable to the given value in the prompt.
 
-# Graphics
-The use of ISL to create and manipulate a HTML canvas element.
-This entire section can be disabled with the `ISLInterpreter.allowIndependentGraphics` option.
 
-[!] Graphics ISL will be moved to an extension in the ISL repo soon, under /modules/graphics.isl, with the id `graphics`. Existing programs should not be affected.
-
-## Creating a Canvas
-`canvas` Creates a new canvas element, or resizes the existing one.
-### Syntax
-`canvas <width> <height>`  
-Creates a new canvas. If one already exists in the interpreter, it will be resized to the new dimensions.  
-Dimensions are `width` by `height`.
-
-## Drawing Rectangles
-[!] Requires a canvas to have been made
-It's all very well and good having a canvas, but in order for anything to show up, something needs to be drawn.  
-`rectangle` Draws a rectangle somewhere on the canvas.
-### Syntax
-`rectangle <x> <y> <width> <height> [centred]`  
-Draws a rectangle at `x`,`y` on the canvas (0,0 is the top-left corner) with width `width` and height `height`.  
-### Accepted Labels
-`filled` Draws a solid block.  
-`hollow` Draws a hollow outline of the rectangle.  
-Default is both of the above at once.
-
-## Drawing Circles
-[!] Requires a canvas to have been made
-Because  r o u n d.
-`circle` Draws a circle somewhere on the canvas.
-`ellipse` Draws an ellipse; a circle with different width and height.
-### Syntax
-`circle <x> <y> <radius> [centred]`  
-Draws a circle at `x`,`y` on the canvas (0,0 is the top-left corner) with radius `radius`.
-`ellipse <x> <y> <width> <height> [centred]`  
-Draws an ellipse at `x`,`y` on the canvas (0,0 is the top-left corner) with radii `width` and `height`.
-### Accepted Labels
-`filled` Draws a solid circle.  
-`hollow` Draws a hollow outline of the circle.  
-Default is both of the above at once.
-
-## Styling
-Does not actually require a canvas.  
-This allows you to change what those rectangles look like.
-`fill` Sets fill colour  
-`outline` Sets outline colour and optionally width.
-### Syntax
-`fill <colour> [alpha]`  
-Sets the fill colour to the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb`. `alpha` must be a number between 0 and 255, or not present at all. Only works if `colour` is a hex code.
-`outline <colour> <width>`  
-Sets the outline colour to the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb`.  
-If specified, changes the outline width to `width.`
-### Accepted Labels
-`no` Sets outline width to zero, and colour to transparent. Ignores parameters.
-
-## Transformations
-[!] Requires a canvas to have been made
-For when rotations are required.  
-`save` Saves the current drawing state, including rotations and styles to a stack.  
-`restore` Restores the most recently saved state.
-### Syntax
-`save`   
-Saves the current state.  
-`restore`   
-Restores the most recently saved state.
-
-## Buffered Graphics
-If the flickering is annoying (it definitely is), then `ISLInterpreter` has an option, `bufferedGraphics` that adds all draw operations to an array, then draws them all at once.  
-`draw` Draws everything in the buffer, and clears it.
-### Syntax
-`draw`  
-Draws everything in the buffer at once.
 
 # Program Interface
 
