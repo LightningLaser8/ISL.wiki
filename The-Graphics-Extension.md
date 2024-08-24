@@ -14,7 +14,7 @@ Creates a new canvas. If one already exists in the interpreter, it will be resiz
 Dimensions are `width` by `height`.
 
 ## Drawing Rectangles
-[!] Requires a canvas to have been made
+[!] Requires a canvas to have been made  
 `rectangle` Draws a rectangle somewhere on the canvas.
 ### Syntax
 `rectangle <x> <y> <width> <height>`  
@@ -26,8 +26,8 @@ Default is both of the above at once.
 `aligned` When combined with `left` or `right`, changes where the centre of the shape is (default is in the middle)
 
 ## Drawing Circles
-[!] Requires a canvas to have been made
-`circle` Draws a circle somewhere on the canvas.
+[!] Requires a canvas to have been made  
+`circle` Draws a circle somewhere on the canvas.  
 `ellipse` Draws an ellipse: a circle with different width and height.
 ### Syntax
 `circle <x> <y> <radius>`  
@@ -41,8 +41,8 @@ Default is both of the above at once.
 `aligned` When combined with `left` or `right`, changes where the centre of the shape is (default is in the middle)
 
 ## Text
-[!] Requires a canvas to have been made
-`text` Writes some text on the canvas.
+[!] Requires a canvas to have been made  
+`text` Writes some text on the canvas.  
 `textsize` Changes the size of the drawn text.
 ### Syntax
 `text <x> <y> <text>`  
@@ -55,7 +55,7 @@ Sets the height in pixels of each letter of text to `size`.
 
 ## Styling
 Does not technically require a canvas to not crash, just needs one to see the effects.  
-`fill` Sets fill colour  
+`fill` Sets fill colour and optionally transparency.  
 `outline` Sets outline colour and optionally width.
 ### Syntax
 `fill <colour> [alpha]`  
@@ -67,14 +67,14 @@ If specified, changes the outline width to `width.`
 `no` Sets outline width to zero, and colour to transparent. Ignores parameters.
 
 ## Background Colour
-[!] Requires a canvas to have been made
+[!] Requires a canvas to have been made  
 `background` Fills the background of the canvas with a colour.
 ### Syntax
 `background <colour>`  
 Fills the background with the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb`.
 
 ## Transformations
-[!] Requires a canvas to have been made
+[!] Requires a canvas to have been made  
 `save` Saves the current drawing state, including rotations and styles to a stack.  
 `restore` Restores the most recently saved state.
 ### Syntax
@@ -84,7 +84,7 @@ Saves the current state.
 Restores the most recently saved state.
 
 ## Buffered Graphics
-The `GraphicsExtension` constructor's second parameter, `bufferedGraphics` (true by default) which queues up canvas operations, rather than execute them as soon as possible.
+The `GraphicsExtension` constructor's second parameter, `bufferedGraphics` (true by default) which queues up canvas operations, rather than execute them as soon as possible.  
 `draw` Draws everything in the buffer, and clears it.
 ### Syntax
 `draw`  
