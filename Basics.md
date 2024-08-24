@@ -52,7 +52,13 @@ To get the local variable, prefix the getter with a hyphen (`-`), e.g. `-\name\`
 ### Global variables
 Preceded by an underscore in the getter (`\_...\`), these variables cannot be modified directly by ISL, and extensions must be made to create or modify them.  
 #### Built-In Globals
-`md` Mouse down. `1` if the mouse is currently held down, `0` if not.  
+`mleft` 1 if the primary mouse button (usually left) is pressed, 0 otherwise.
+`mright` 1 if the secondary mouse button (usually right) is pressed, 0 otherwise.
+`mwheel` 1 if the auxiliary mouse button (usually middle/wheel) is pressed, 0 otherwise.
+`m4` 1 if the fourth mouse button (usually browser back, if applicable) is pressed, 0 otherwise.
+`m5` 1 if the fifth mouse button (usually browser forward, if applicable) is pressed, 0 otherwise.
+
+`many` 1 if any mouse button is pressed, 0 otherwise.
 
 ### Dynamic Keywords
 Using getters, arbitrary code can be executed. Take this example:
