@@ -23,13 +23,11 @@ Any additional unnecessary parameters are ignored.
 Example:  
 In the code
 ```
-declare var test extra parameters
+string test extra parameters
 ```
-the words `extra` and `parameters` are unnecessary, as `declare` only takes 2 parameters, so will be ignored.
+the words `extra` and `parameters` are unnecessary, as `string` only takes 1 parameter, so will be ignored.
 
 Sometimes, a keyword will take optional parameters. These can be omitted without crashing, and a default value will be used.
-
-[!] Don't use `declare var`, ISL is statically typed, and `declare var` doesn't set type
 
 ## Comments
 Anything after a `//` in an ISL statement is considered a comment, so ignored.  
@@ -54,16 +52,12 @@ To get the local variable, prefix the getter with a hyphen (`-`), e.g. `-\name\`
 ### Global variables
 Preceded by an underscore in the getter (`\_...\`), these variables cannot be modified directly by ISL, and extensions must be made to create or modify them.  
 #### Built-In Globals
-`md` Mouse down. `1` if the mouse is currently held down, `0` if not. 
-
-[!] Canvas dependent
-`mx` Mouse x position, relative to canvas upper-left corner.  
-`my` Mouse x position, relative to canvas upper-left corner.  
- 
+`md` Mouse down. `1` if the mouse is currently held down, `0` if not.  
 
 ### Dynamic Keywords
 Using getters, arbitrary code can be executed. Take this example:
 ```
+[require graphics]
 canvas 200 200
 string choice
 webprompt choice Enter\_\shape
@@ -83,6 +77,7 @@ stop
 This draws a square if the user enters 'square', and a circle if they enter 'circle'.  
 However, the `if` statements take a lot of space, so can be replaced with:
 ```
+[require graphics]
 canvas 200 200
 string choice
 webprompt choice Enter\_\shape
@@ -97,7 +92,7 @@ canvas 200 200
 string choice
 webprompt choice Enter\_\shape
 background #000000
-if \choice\ in [rectangle circle ellipse] filled \choice\ 100 100 30 30
+if \choice\ in [rectangle|circle|ellipse] filled \choice\ 100 100 30 30
 draw
 stop
 ```
@@ -124,7 +119,7 @@ INserting the reference is easy: terminate the string literal, then restart it a
 ## Labels
 ISL keywords can be prefixed with a *label*, an aditional keyword to augment the keywords function with.  
 Any number of labels are permitted, and in any order. Duplicates are ignored.  
-Example:  
+Example (using the 'graphics' extension):  
 ```
 rectangle 100 100 20 20
 ```
