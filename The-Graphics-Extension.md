@@ -17,7 +17,7 @@ Dimensions are `width` by `height`.
 [!] Requires a canvas to have been made
 `rectangle` Draws a rectangle somewhere on the canvas.
 ### Syntax
-`rectangle <x> <y> <width> <height> [centred]`  
+`rectangle <x> <y> <width> <height>`  
 Draws a rectangle at `x`,`y` on the canvas (0,0 is the top-left corner) with width `width` and height `height`.  
 ### Accepted Labels
 `filled` Draws a solid block.  
