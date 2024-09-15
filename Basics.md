@@ -15,7 +15,7 @@ In another example,
 ```
 left aligned text 100 100 "Hello World"
 ```
-`left` and `aligned` are labels, which change how the keyword `text` is interpreted. THis code will write the text "Hello World" at 100, 100, aligned to the left i.e. 100, 100 ios the middle-left corner.
+`left` and `aligned` are labels, which change how the keyword `text` is interpreted. THis code will write the text "Hello World" at 100, 100, aligned to the left i.e. 100, 100 is the middle-left corner.
 
 Some keywords, such as `stop` and `flush`, don't have any parameters at all.  
 
@@ -30,7 +30,7 @@ the words `extra` and `parameters` are unnecessary, as `string` only takes 1 par
 Sometimes, a keyword will take optional parameters. These can be omitted without crashing, and a default value will be used.
 
 ## Comments
-Anything after a `//` in an ISL statement is considered a comment, so ignored.  
+Anything after a `//` in any ISL statement anywhere is considered a comment, so ignored.  
 
 ## Backslash Notation
 ### Variable Getters
@@ -52,13 +52,13 @@ To get the local variable, prefix the getter with a hyphen (`-`), e.g. `-\name\`
 ### Global variables
 Preceded by an underscore in the getter (`\_...\`), these variables cannot be modified directly by ISL, and extensions must be made to create or modify them.  
 #### Built-In Globals
-`mleft` 1 if the primary mouse button (usually left) is pressed, 0 otherwise.
-`mright` 1 if the secondary mouse button (usually right) is pressed, 0 otherwise.
-`mwheel` 1 if the auxiliary mouse button (usually middle/wheel) is pressed, 0 otherwise.
-`m4` 1 if the fourth mouse button (usually browser back, if applicable) is pressed, 0 otherwise.
-`m5` 1 if the fifth mouse button (usually browser forward, if applicable) is pressed, 0 otherwise.
+`mleft`: `true` if the primary mouse button (usually left) is pressed, `false` otherwise.
+`mright`: `true` if the secondary mouse button (usually right) is pressed, `false` otherwise.
+`mwheel`: `true` if the auxiliary mouse button (usually middle/wheel) is pressed, `false` otherwise.
+`m4`: `true` if the fourth mouse button (usually browser back, if applicable) is pressed, `false` otherwise.
+`m5:` `true` if the fifth mouse button (usually browser forward, if applicable) is pressed, `false` otherwise.
 
-`many` 1 if any mouse button is pressed, 0 otherwise.
+`many`: `true` if any mouse button is pressed, `false` otherwise.
 
 ### Dynamic Keywords
 Using getters, arbitrary code can be executed. Take this example:
@@ -66,17 +66,17 @@ Using getters, arbitrary code can be executed. Take this example:
 [require graphics]
 canvas 200 200
 string choice
-webprompt choice Enter\_\shape
+popup-input choice Enter\_\shape
 background #000000
-if \choice\ = circle jump ~2
+if \choice\ = "circle" jump ~2
 jump ~2
-filled circle 100 100 30 30
-if \choice\ = square jump ~2
+borderless circle 100 100 30 30
+if \choice\ = "square" jump ~2
 jump ~2
-filled rectangle 100 100 30 30
-if \choice\ = ellipse jump ~2
+borderless rectangle 100 100 30 30
+if \choice\ = "ellipse" jump ~2
 jump ~2
-filled ellipse 100 100 30 30
+borderless ellipse 100 100 30 30
 draw
 stop
 ```
@@ -86,9 +86,9 @@ However, the `if` statements take a lot of space, so can be replaced with:
 [require graphics]
 canvas 200 200
 string choice
-webprompt choice Enter\_\shape
+popup-input choice Enter\_\shape
 background #000000
-filled \choice\ 100 100 30 30
+borderless \choice\ 100 100 30 30
 draw
 stop
 ```
@@ -96,9 +96,9 @@ Here, the value of `choice` is used as a keyword. However, the user could cause 
 ```
 canvas 200 200
 string choice
-webprompt choice Enter\_\shape
+popup-input choice Enter\_\shape
 background #000000
-if \choice\ in [rectangle|circle|ellipse] filled \choice\ 100 100 30 30
+if \choice\ in [rectangle|circle|ellipse] borderless \choice\ 100 100 30 30
 draw
 stop
 ```
@@ -112,11 +112,13 @@ Getters are evaluated in a certain order, shown below:
 4. Parameters and local variables `\name\`
    1. Parameters
    2. Local variables
+This means that if you have a parameter and a local variable with the same name, `\name\` will evaluate to the parameter's value instead of the local variable's.
 
 ## String Literals
 Since ISL uses certain characters to perform functions (e.g. the space character (` `) as a separator), inserting them into strings can be difficult. String literals leave the selection untouched, so the string is preserved.  
 They are delimited with double quotes `""`, and the quotes are removed post-processing. Double quotes cannot be used in a string literal, or alone outside one.  
-Whilst technically it is possible to use all of Unicode in ISL, avoid doing so, as the JS Interpreter for ISL uses some internally during execution, and using them could cause unexpected behaviour. To protect the interpreter, those characters are removed.
+Whilst technically it is possible to use all of Unicode in ISL, avoid doing so, as the JS Interpreter for ISL uses some internally during execution, and using them could cause unexpected behaviour. To protect the interpreter, those characters are removed.  
+String literals are not, strictly speaking, necessary for a string, but are required when a space (or any of these characters: `[ | ] : \`) is present within the desired string.
 
 ### Inline Variable References
 String literals do not allow variable references within them, but sometimes, a dynamically constructed string is required.  
@@ -136,10 +138,22 @@ hollow rectangle 100 100 20 20
 Now, only the outline is drawn on the canvas.
 
 ## Types
-ISL is a statically typed, meaning that variables have one type, which cannot be changed after declaration. The types present in the default interpreter are:  
+ISL is (mostly) statically typed, meaning that variables have one type, which cannot be changed after declaration. The types present in the default interpreter are:  
 `string`: A character or line of text.  
 `number`: One or more digits.  
+`boolean`: Either `true` or `false`.  
+`variable`: Similar to a string, representing an *existing* (local) variable.  
+`function`: `variable`, but for functions.  
+`global`*: `variable` but for global variables.  
+`comparator`: Anything used to compare values in the `if` keyword.  
+`keyword`: Any existing keyword, built in or custom.  
+`relpos`: Relative Position. Like a number, but relative to whatever the current value is.  
+  
+Then there are some very specific ones:  
+`VariableManipulationType`: Either `add` or `set`. Used for `awaitkey` and `getkeys`.  
+`VariableDeclarationType`*: Either `var`, meaning variable, or `cmd`, meaning function. Only used in the deprecated `declare` statement, so can be considered unused.  
+`LineNumber`: Used by `jump`. Is a combined type, being either `number` or `relpos`.
 
-Extensions can add additional types.
+*Not used normally, but may be used in extensions.
 
-Most languages have a `boolean` type: either `true` or `false`, but ISL just uses the `number`s `0` and `1`.
+Extensions can add additional types, and assign a validator function to each.
