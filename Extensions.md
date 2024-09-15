@@ -55,27 +55,27 @@ ext.addKeyword("multiplier",
 );
 ext.addKeyword("mult",
   function(interpreter, labels, variable){
-    interpreter.setVar(variable, this.getVar(variable) * multi);
+    interpreter.setVar(variable, interpreter.getVar(variable) * multi);
   }
 );
 ```
 The keyword `mult` will multiply a variable's value by the stored multiplier, `multi`.  
-Now, it's time to export the new extension. We'll use `export default` to keep imports nice and concise, and as we're exporting only one thing.
+Now, it's time to export the new extension.
 ```js
 import { ISLExtension } from "./isl/core/extensions.js";
 const ext = new ISLExtension("multiplier");
 let multi = ext.addVariable("multi", 1);
 ext.addKeyword("multiplier",
-  function(labels, newMult){
+  function(interpreter, labels, newMult){
     multi.value = newMult;
   }
 );
 ext.addKeyword("mult",
-  function(labels, variable){
-    this.setVar(variable, this.getVar(variable) * multi);
+  function(interpreter, labels, variable){
+    interpreter.setVar(variable, interpreter.getVar(variable) * multi);
   }
 );
-export default ext;
+export { ext };
 ```
 To use this, however, we'll need to import it into an interpreter. We'll assume there is already an ISL-enabled program (it's simple, but not relevant to this example), with an interpreter stored in `interpreter`.  
 In that file, import your extension:
@@ -88,6 +88,7 @@ import ext from "./multiplier.js";
 interpreter.extend(ext);
 ```
 That's it! You've created 2 new ISL keywords, both getting and setting a global variable, and applied them to an ISL interpreter. Remember to add `[require multiplier]` to the top of any ISL files, to tell users (and interpreters) that they need your `multiplier` extension to run it.
+
 ## Importing
 `ISLInterpreter.extend()` can be used to import an extension's content to the interpreter. Imported extensions apply to that interpreter only.
 
@@ -115,6 +116,7 @@ This allows extensions to add even more functionality using the interpreter, and
 
 
 # Reference
+## Basic Methods
 ### ISLInterpreter.extend()
 Imports an `ISLExtension` into the interpreter, copying its content. 
 ```js
@@ -136,23 +138,27 @@ Parameters to pass into the constructor.
 ### ISLExtension.addKeyword()
 Adds a custom keyword to the extension.
 ```js
-ISLExtension.addKeyword(name: string, callback: Function)
+ISLExtension.addKeyword(name: string, callback: Function, descriptors: {type: string, name: string}[])
 ```
 #### name
 The name of the keyword.
 #### callback
-
+The function to execute on interpretation. The first parameter is the interpreter running the script. The second parameter is an Array of the current labels. The third parameter and onwards hold the inputs to the keyword. To get a variable value in this, call `(interpreter).getVar(name)`. To set a variable, call `(interpreter).setVar(name, value)`. `this` refers to the extension the keyword was loaded from. This cannot be an arrow function, as it needs access to 'this'.
+#### descriptors
+Describe the ISL inputs with metadata, including type and display name (for errors and such). If left blank for any input, it is treated as a required string. If present, this will be used for automatic validation.
 
 ### ISLExtension.addVariable()
 Adds a custom variable to the extension.
 The only dynamically typed part of ISL.
 ```js
-ISLExtension.addVariable(name: string, initialValue: any)
+ISLExtension.addVariable(name: string, initialValue: any, type: string)
 ```
 #### name
 Name/identifier of the variable.
 #### initialValue
 Initial value of the variable.
+#### type
+Optional type override. If left blank, `variable.type` will be `typeof value`. Required for types such as `relpos` or `variable`.
 
 ### ISLExtension.addLabel()
 Adds a custom label to the extension.
@@ -163,3 +169,16 @@ ISLExtension.addLabel(name: string, for: Array<string>)
 Name of the label.
 #### for
 Array of keywords the label is applicable to.
+
+### ISLExtension.addType()
+Adds a custom type to the extension.
+```js
+ISLExtension.addType(name: string, validator: (value) => boolean)
+```
+#### name
+Name of this type. Shown in error messages, and used in input descriptors.
+#### validator
+Function to determine if a value is of this type or not. Should return true if the input matches type, false if not. If left out, any input will be valid, and a warning will be shown (only once for that line)
+
+## Shortcuts
+ISLExtension also adds many shortcut methods, through `ISLExtension.shortcuts`, for performing some common or complex operations.
