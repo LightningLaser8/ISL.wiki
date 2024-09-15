@@ -1,8 +1,8 @@
 Recently, graphics functionality was moved to an extension. This extension is documented here.
 # Global Variables
-`mx` (number) The position of the mouse pointer in pixels relative to the left side of the hovered canvas.
-`my` (number) The position of the mouse pointer in pixels relative to the top side of the hovered canvas.
-`md` (number, 0 or 1) 1 if any button on the mouse is pressed, 0 if not.
+`mx` (number) The position of the mouse pointer in pixels relative to the left side of the hovered canvas.  
+`my` (number) The position of the mouse pointer in pixels relative to the top side of the hovered canvas.  
+`md` (boolean) true if any button on the mouse is pressed on the canvas, false if not.  
 
 # Keywords
 
@@ -20,7 +20,7 @@ Dimensions are `width` by `height`.
 `rectangle <x> <y> <width> <height>`  
 Draws a rectangle at `x`,`y` on the canvas (0,0 is the top-left corner) with width `width` and height `height`.  
 ### Accepted Labels
-`filled` Draws a solid block.  
+`borderless` Draws a solid block.  
 `hollow` Draws a hollow outline of the rectangle.  
 Default is both of the above at once.
 `aligned` When combined with `left` or `right`, changes where the centre of the shape is (default is in the middle)
@@ -35,7 +35,7 @@ Draws a circle at `x`,`y` on the canvas (0,0 is the top-left corner) with radius
 `ellipse <x> <y> <width> <height>`  
 Draws an ellipse at `x`,`y` on the canvas (0,0 is the top-left corner) with radii `width` and `height`.
 ### Accepted Labels
-`filled` Draws a solid circle.  
+`borderless` Draws a solid circle.  
 `hollow` Draws a hollow outline of the circle.  
 Default is both of the above at once.
 `aligned` When combined with `left` or `right`, changes where the centre of the shape is (default is in the middle)
@@ -58,10 +58,10 @@ Does not technically require a canvas to not crash, just needs one to see the ef
 `fill` Sets fill colour and optionally transparency.  
 `outline` Sets outline colour and optionally width.
 ### Syntax
-`fill <colour> [alpha]`  
-Sets the fill colour to the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb`. `alpha` must be a number between 0 and 255, or not present at all. Only works if `colour` is a hex code.
+`fill <colour>`  
+Sets the fill colour to the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb(aa)`.
 `outline <colour> <width>`  
-Sets the outline colour to the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb`.  
+Sets the outline colour to the specified colour. `colour` can be any CSS colour string, or a hex code in the form `#rrggbb(aa)`.  
 If specified, changes the outline width to `width.`
 ### Accepted Labels
 `no` Sets outline width to zero, and colour to transparent. Ignores parameters.
@@ -89,3 +89,6 @@ The `GraphicsExtension` constructor's second parameter, `bufferedGraphics` (true
 ### Syntax
 `draw`  
 Draws everything in the buffer at once.
+
+# Types
+`colour`: Any valid CSS colour string, including hex codes, colours of the form `rgb(r, g, b)` and named colours.
