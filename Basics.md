@@ -15,9 +15,9 @@ In another example,
 ```
 left aligned text 100 100 "Hello World"
 ```
-`left` and `aligned` are labels, which change how the keyword `text` is interpreted. THis code will write the text "Hello World" at 100, 100, aligned to the left i.e. 100, 100 is the middle-left corner.
+`left` and `aligned` are labels, which change how the keyword `text` is interpreted. This code will write the text "Hello World" at 100, 100, aligned to the left i.e. 100, 100 is the middle-left corner.
 
-Some keywords, such as `stop` and `flush`, don't have any parameters at all.  
+Some keywords, such as `stop` and `restart`, don't have any parameters at all.  
 
 Any additional unnecessary parameters are ignored.  
 Example:  
@@ -35,13 +35,12 @@ Anything after a `//` in any ISL statement anywhere is considered a comment, so 
 ## Backslash Notation
 ### Variable Getters
 Any string `\...\` will be replaced by the value of the variable or function parameter with the name between the slashes.  
-There may be more than one getter in a line, e.g. `\a\\b\` is the value of `a` and the value of `b` concatenated.     
+There may be more than one getter in a line, e.g. `\a\\b\` is the value of `a` and the value of `b`, one after the other. Spaces are not required to separate these parameters.     
 Example:  
 ```
 string keys
 getkeys keys
 log \keys\
-flush
 ```
 This ISL will log all currently held keys to the console. Here, `\keys\` is used to access the value of `keys`.
 
@@ -66,7 +65,7 @@ Using getters, arbitrary code can be executed. Take this example:
 [require graphics]
 canvas 200 200
 string choice
-popup-input choice Enter\_\shape
+popup-input choice "Enter shape"
 background #000000
 if \choice\ = "circle" jump ~2
 jump ~2
@@ -86,7 +85,7 @@ However, the `if` statements take a lot of space, so can be replaced with:
 [require graphics]
 canvas 200 200
 string choice
-popup-input choice Enter\_\shape
+popup-input choice "Enter shape"
 background #000000
 borderless \choice\ 100 100 30 30
 draw
@@ -96,9 +95,9 @@ Here, the value of `choice` is used as a keyword. However, the user could cause 
 ```
 canvas 200 200
 string choice
-popup-input choice Enter\_\shape
+popup-input choice "Enter shape"
 background #000000
-if \choice\ in [rectangle|circle|ellipse] borderless \choice\ 100 100 30 30
+if \choice\ in ["rectangle"|"circle"|"ellipse"] borderless \choice\ 100 100 30 30
 draw
 stop
 ```
@@ -114,18 +113,27 @@ Getters are evaluated in a certain order, shown below:
    2. Local variables
 This means that if you have a parameter and a local variable with the same name, `\name\` will evaluate to the parameter's value instead of the local variable's.
 
+## Getter Paths / Property Getters
+Since the introduction of groups as their own data structure, getters have had the ability to access properties of some values. This is done by typing the variable name, for example `list`, followed by the name of a property, separated with a dot, e.g. `list.length`. Placing this inside a getter will follow the path to the property, and insert that value. For example, in the following list:
+```
+[
+  [20 | 30]|
+[20 | 30]|
+]
+```
+_This is not a valid literal, it's just for illustration_
 ## String Literals
-Since ISL uses certain characters to perform functions (e.g. the space character (` `) as a separator), inserting them into strings can be difficult. String literals leave the selection untouched, so the string is preserved.  
+Since ISL uses certain characters to perform functions (e.g. the space character (` `) as a separator, square brackets (`[]`) to denote groups), inserting them into strings can be difficult. String literals leave the selection untouched, so the string is preserved.  
 They are delimited with double quotes `""`, and the quotes are removed post-processing. Double quotes cannot be used in a string literal, or alone outside one.  
 Whilst technically it is possible to use all of Unicode in ISL, avoid doing so, as the JS Interpreter for ISL uses some internally during execution, and using them could cause unexpected behaviour. To protect the interpreter, those characters are removed.  
 String literals are not, strictly speaking, necessary for a string, but are required when a space (or any of these characters: `[ | ] : \`) is present within the desired string.
 
 ### Inline Variable References
 String literals do not allow variable references within them, but sometimes, a dynamically constructed string is required.  
-INserting the reference is easy: terminate the string literal, then restart it afterwards: `"text "\variable\" more text"`
+Inserting the reference is easy: terminate the string literal, then restart it afterwards: `"text "\variable\" more text"`
 
 ## Labels
-ISL keywords can be prefixed with a *label*, an aditional keyword to augment the keywords function with.  
+ISL keywords can be prefixed with a *label*, an additional keyword to augment the keywords function with.  
 Any number of labels are permitted, and in any order. Duplicates are ignored.  
 Example (using the 'graphics' extension):  
 ```
