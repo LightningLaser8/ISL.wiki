@@ -178,7 +178,4 @@ ISLExtension.addType(name: string, validator: (value) => boolean)
 #### name
 Name of this type. Shown in error messages, and used in input descriptors.
 #### validator
-Function to determine if a value is of this type or not. Should return true if the input matches type, false if not. If left out, any input will be valid, and a warning will be shown (only once for that line)
-
-## Shortcuts
-ISLExtension also adds many shortcut methods, through `ISLExtension.shortcuts`, for performing some common or complex operations.
+Function to determine if a value is of this type or not. This will automatically convert `identifier`s to this type, and should only be used for basic types. Should return true if the input matches type, false if not. If left out, no inputs will be auto-converted to this type.
