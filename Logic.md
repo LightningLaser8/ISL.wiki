@@ -17,14 +17,12 @@ Here, `~2` in `jump` and `~3` in `if...jump` are used to create an if... else st
 ## Interpretation Precedence
 Different parts of an ISL statement are processed at different times. This list shows the order of interpretation of ISL constructs:  
 
-0. Illegal character removal
-1. String Literal protection `" "`
-2. Getters `\...\`
+1. Separation of parts, including sorting into groups.
+2. Getter value replacement `\...\`
 3. Label removal `>label< keyword parameter`
 4. Keywords `label >keyword< parameter`
-5. String Literal values
-6. Parameters and types `label keyword >parameter<`
-7. Label effects
-8. The actual operation
-9. Errors
-10. Changes to execution (stopping, `rundelay` etc)
+5. Parameters and types `label keyword >parameter<`
+6. Label effects
+7. The actual operation
+8. Warnings and Errors
+9. Changes to execution (stopping, `rundelay` etc)
