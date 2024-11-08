@@ -466,14 +466,14 @@ log "message"
 ## Awaiting Key Presses / Keyboard Input
 `awaitkey` Sets a variable to the next key pressed. Pauses until a key is pressed.
 ### Syntax
-`awaitkey <variable> [type]`
+`awaitkey as <variable> [type]`
 Listens for a key press, then manipulates the specified variable with it.  
 `type` can be `set` or `add`, default is `set`
 ### Example
 ```isl
 string input
 log "Press R to continue, press anything else to stop now."
-awaitkey input
+awaitkey as input
 if \input\ != "r" stop
 //other code
 stop
@@ -482,7 +482,7 @@ stop
 ## Getting Key Presses / Keyboard Input
 `getkeys` Sets a variable to all currently pressed keys, joined as one string. Does not pause execution.
 ### Syntax
-`getkeys <variable> [type]`
+`getkeys as <variable> [type]`
 Gets all pressed keys as a string, then manipulates the specified variable with it.  
 `type` can be `set` or `add`, default is `set`  
 Pressed keys are given as a comma-separated string, e.g. holding 'a', 'b', and 'c' gives `a,b,c`.
@@ -496,7 +496,7 @@ string input
 log "Use WASD to move."
 flush
 //Get held keys
-grouped getkeys input
+grouped getkeys as input
 if "w" in \input\ add y 1
 if "s" in \input\ subtract y 1
 if "a" in \input\ subtract x 1
@@ -507,9 +507,8 @@ non-destructive restart
 
 ## Prompting / Text Input
 `popup-input` Opens the browser's default prompt popup, and assigns a variable to the input.  
-`webprompt` is no longer supported.
 ### Syntax
-`popup-input <variable> <prompt>`  
+`popup-input as <variable> <prompt>`  
 Opens a popup with the given text to give input. Once the input has been processed, sets the variable to the given value in the prompt.
 
 
@@ -520,12 +519,13 @@ Opens a popup with the given text to give input. Once the input has been process
 `import` Sets a local variable's value to an external one.  
 `export` Sets an external variable's value to an internal one.  
 For security, the `ISLInterpreter.allowExport` and `ISLInterpreter.allowImport` options can be set to false to disable exporting and importing, respectively.  
-Both `import` and `export` can only access global variables, in JavaScript's case, declared with `var`, not `let` or `const`.
+Both `import` and `export` can only access properties of `ISLInterpreter.communication`.
 ### Syntax
-`export <local-variable> <external-variable>`   
-Changes the specified external variable to the value of the specified local variable.  
-`import <external-variable> <local-variable>`  
-Changes the specified local variable to the value of the specified external variable.  
+`export <as|to> <local-variable> <external-variable>`   
+With `to`: Changes the specified external variable to the value of the specified local variable.  
+With `as`: Creates an external variable with the specified name, and a default value taken from the specified local variable.  
+`import <as|to> <external-variable> <local-variable>`  
+Changes (`to`)/Creates (`as`) the specified local variable with/to the value of the specified external variable.  
 ### Example
 In host JS file:
 ```js
@@ -536,8 +536,8 @@ interpreter.startExecution()
 In the ISL program:
 ```isl
 string ext_name
-//Import the 'name' variable
-import name ext_name
+//Import the 'name' variable to 'ext_name'
+import name to ext_name
 set ext_name "Jeff"
 //Export to the 'name' variable
 export ext_name name
@@ -545,8 +545,8 @@ stop
 ```
 Then, in a separate ISL program:
 ```isl
-string ext_name
-import name ext_name
+//Import name as a new variable called ext_name
+import name as ext_name
 log \ext_name\
 //logs "Jeff"
 
