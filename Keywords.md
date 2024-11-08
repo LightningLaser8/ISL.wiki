@@ -9,8 +9,10 @@ Creates a variable with a value of 0, and type `number`.
 `string <name>`  
 Creates a variable with a value of "", and type `string`.  
 
+`var <name>`  
+Creates a variable with no value, and type `undefined`. This will create a warning on declaration. `var`-declared variables will take on the type of the first assigned value.
+
 (deprecated) `declare var <name>`  
-Creates a variable with a value of null, and type `undefined`. This will cause errors everywhere, so don't use it.  
 
 ### Examples
 ```isl
@@ -248,7 +250,8 @@ root result \b\
 
 ## Function Creation
 `function` can be used to create a function, a block of code that can be called multiple times in one program, and optionally take parameters.
-`end` Ends a function declaration.
+`end` Ends a function declaration.  
+Technically, these functions are procedures, as no values are, or can be, returned.
 ### Syntax
 (deprecated) `declare cmd <name>`  
 `function <name> [parameters]`  
@@ -266,7 +269,6 @@ number result
 set result \a\
 add result \b\
 log \result\
-flush
 //End the declaration (important!)
 end log_sum
 
@@ -290,7 +292,6 @@ number result
 set result \a\
 add result \b\
 log \result\
-flush
 end log_sum
 
 //Execute the function 'log_sum', passing in 4 and 6 as a and b, respectively.
@@ -311,9 +312,8 @@ Jumps to line `line`.
 ```isl
 log "I'm running!"
 jump ~2
-log "I'm skipped!
+log "I'm skipped!"
 log "I'm running!"
-flush
 //logs "I'm running" twice
 ``` 
 
@@ -326,13 +326,11 @@ Stops the program.
 ### Example
 ```isl
 log "I'm running!"
-flush
 
 //Stop the program.
 stop
 
 log "I'm never reached."
-flush
 //logs "I'm running!"
 ``` 
 
@@ -354,7 +352,6 @@ flush
 restart
 
 log "I'm never reached."
-flush
 //logs "I'm running!" infinitely.
 ``` 
 
@@ -368,13 +365,11 @@ Pauses execution for the specified number of instructions.
 ### Example
 ```isl
 log "I'm running!"
-flush
 
 //Hold the program for 100 instructions.
 pause 100
 
 log "I'm running!"
-flush
 //logs "I'm running!", and then "I'm running!" much later.
 ``` 
 
@@ -393,7 +388,6 @@ flush
 pause 100
 
 log "I'm running!"
-flush
 
 rundelay 10
 //logs "I'm running!", and then "I'm running!" much later. The next time, the two messages will be (approximately) one second apart.
@@ -402,19 +396,20 @@ rundelay 10
 ## Conditional Statements / Selection
 `if` Runs an ISL statement if the condition is met.  
 ### Syntax
-`if <value1> <operator> <value2> <code>`  
+`if <value1> <comparator> <value2> <code>`  
 Runs the code `code` if the condition is met. `code` can be any valid ISL code string.  
-Condition is made with `value1`, `value2` and the `operator`.
-#### Valid Operators:
-- `=` Checks equality. Checks if `value1` is the same as `value2`. Coerces types.
+Condition is made with `value1`, `value2` and the `comparator`.
+#### Valid Comparators:
+- `=` Checks equality. Checks if `value1` is the same as `value2`.
 - `<` Checks if `value1` is less than `value2`.
 - `>` Checks if `value1` is greater than `value2`.
-- `!=` Checks inequality. Checks if `value1` is different to `value2`. Coerces types.
-- `in` Checks if the `value1` string appears in `value2`.
+- `!=` Checks inequality. Checks if `value1` is different to `value2`.
+- `in` Checks if `value1` appears in `value2`, either as a substring, or a group element.
+- `!in` Checks if the `value1` does not appear in `value2`.
 #### Chaining
 `if` can be chained indefinitely by placing the next statement as the `code` of the last, and all conditions are checked at once.
 #### Groups and the `in` operator
-The `in` operator can take a list or group of items to check exactly against. These groups are denoted by square brackets, and each item is separated by a vertical pipe `|`, i.e. `[item1|item2|"item 3"]`. Everywhere else, this is just a string.
+The `in` operator can take a list or group of items to check exactly against. These groups are denoted by square brackets, and each item is separated by a vertical pipe `|`, i.e. `[item1|item2|"item 3"]`.
 ### Examples
 ```isl
 string validFruits
@@ -426,7 +421,6 @@ string userInput
 if \userInput\ in \validFruits\ jump ~2
 log "Invalid fruit!"
 log "Valid fruit."
-flush
 stop
 ``` 
 ```isl
@@ -439,7 +433,6 @@ number userAge
 if \userAge\ > 16 jump ~2
 log "You must be 16 or older to continue."
 log "You may pass."
-flush
 stop
 ``` 
 
@@ -449,22 +442,13 @@ stop
 
 ## Message Logging
 `log` Logs a message to the interpreter's console.  
-`flush` Logs the interpreter's internal console to the browser's console.
 ### Syntax
-`flush`  
-Logs all messages in the interpreter's console to the browser's console.  
-All `log` statements are put in the same line.
 `log <message>`  
 Logs a message to the interpreter's console.
-### Accepted Labels (`flush`)
-`separated` Puts separate log statements in separate lines.
 ### Examples
 Most programs in this document
 ```isl
-log "I am "
-log "a console "
-log "message"
-flush
+log "I am ""a console ""message"
 
 //logs "I am a console message"
 ```
@@ -472,7 +456,6 @@ flush
 log "I am "
 log "a console "
 log "message"
-separated flush
 
 //logs "I am 
 //      a console 
@@ -490,7 +473,6 @@ Listens for a key press, then manipulates the specified variable with it.
 ```isl
 string input
 log "Press R to continue, press anything else to stop now."
-flush
 awaitkey input
 if \input\ != "r" stop
 //other code
@@ -520,7 +502,6 @@ if "s" in \input\ subtract y 1
 if "a" in \input\ subtract x 1
 if "d" in \input\ add x 1
 log "You are at: "\x\", "\y\
-flush
 non-destructive restart
 ```
 
@@ -567,7 +548,6 @@ Then, in a separate ISL program:
 string ext_name
 import name ext_name
 log \ext_name\
-flush
 //logs "Jeff"
 
 stop
@@ -596,7 +576,6 @@ create thread "worker"
 in thread "worker" string name
 in thread "worker" set name \name\
 in thread "worker" log "\name\"
-in thread "worker" flush
 stop thread "worker"
 delete thread "worker"
 
@@ -632,3 +611,34 @@ flush
 //logs "Jerry"
 stop
 ```
+
+## Changing Display Name
+`display` tags can be used to change how the ISL file's name will be displayed, for example in errors.  
+### Syntax
+`[display <...name>]`  
+Changes the file's display name. The name can include spaces.
+
+## Preferred IPT
+*Instructions Per Tick* (IPT) is another property of an interpreter that determines how fast a program runs, but one that ISL cannot change. The `ipt` tag can tell the interpreter that it _should_ run at the specified IPT, but will only create a warning, rather than throwing an error.
+### Syntax
+`[ipt <number>]`   
+Creates a warning if the interpreter's IPT doesn't match `<number>`. The warning will look something like:
+'''
+Interpreter is running too fast: 100 IPT. Recommended speed for this file is 60 IPT.
+'''
+_This warning comes from [ipt 60] in a 100 IPT interpreter._
+
+## Strict Mode
+Strict mode is a toggle that, if enabled, throws all warnings as errors, with type `EscalatedError`. Using the tag `[strict]` will enable/disable this for the following code.
+### Syntax
+`[strict]`   
+Enables strict mode for all following code.
+`[strict off]`
+Disables strict mode for all following code.
+
+## Custom Tags
+Every single metatag is stored as an object with the following properties:  
+`tag`: The first part. e.g. `require` (`[require graphics]`).  
+`value`: The second part, usually the value of the tag. e.g. `graphics` (`[require graphics]`).  
+`isl`: The full ISL of the tag. e.g. `[require graphics]` (`[require graphics]`).  
+An array of all of them can be accessed through `ISLInterpreter.metatags`.
