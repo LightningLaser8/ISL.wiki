@@ -117,20 +117,28 @@ This means that if you have a parameter and a local variable with the same name,
 Since the introduction of groups as their own data structure, getters have had the ability to access properties of some values. This is done by typing the variable name, for example `list`, followed by the name of a property, separated with a dot, e.g. `list.length`. Placing this inside a getter will follow the path to the property, and insert that value. For example, in the following list:
 ```
 [
-  [20 | 30]|
-[20 | 30]|
+  [20|30]|
+  [40|50]|
+  [60|70]|
+  [80|90]|
+  [100|110]
 ]
 ```
-_This is not a valid literal, it's just for illustration_
-## String Literals
-Since ISL uses certain characters to perform functions (e.g. the space character (` `) as a separator, square brackets (`[]`) to denote groups), inserting them into strings can be difficult. String literals leave the selection untouched, so the string is preserved.  
-They are delimited with double quotes `""`, and the quotes are removed post-processing. Double quotes cannot be used in a string literal, or alone outside one.  
-Whilst technically it is possible to use all of Unicode in ISL, avoid doing so, as the JS Interpreter for ISL uses some internally during execution, and using them could cause unexpected behaviour. To protect the interpreter, those characters are removed.  
-String literals are not, strictly speaking, necessary for a string, but are required when a space (or any of these characters: `[ | ] : \`) is present within the desired string.
+_This is not a valid literal, it's just for illustration_  
+The getter `\list.1.0\` would return the property `0` of the property `1` of `list`, in this case, property `0` of `[40|50]`, i.e. the number `40`.  
+### Indirect / Deferred Getters
+Prefixing a property name with `:` will take the entire path after it, evaluate it, and use it in that place in the original getter, then evaluating that.  
+For example, in this code:
+```isl
+number index
+set index 0
+var list
+set list ["a"|"b"|"c"]
 
-### Inline Variable References
-String literals do not allow variable references within them, but sometimes, a dynamically constructed string is required.  
-Inserting the reference is easy: terminate the string literal, then restart it afterwards: `"text "\variable\" more text"`
+log \list.:index\
+```
+The getter `\list.:index\` will get the property of `list` with the name stored in `index`, i.e. `0`. This would log `a`, as `\list.0\` is `a`.  
+These can be chained indefinitely.
 
 ## Labels
 ISL keywords can be prefixed with a *label*, an additional keyword to augment the keywords function with.  
@@ -146,22 +154,14 @@ hollow rectangle 100 100 20 20
 Now, only the outline is drawn on the canvas.
 
 ## Types
-ISL is (mostly) statically typed, meaning that variables have one type, which cannot be changed after declaration. The types present in the default interpreter are:  
-`string`: A character or line of text.  
+ISL is statically typed, meaning that variables have one type, which cannot be changed after declaration. The types present in the default interpreter are:  
+`string`: A character or line of text, surrounded by double quotes (`" "`)  
 `number`: One or more digits.  
 `boolean`: Either `true` or `false`.  
-`variable`: Similar to a string, representing an *existing* (local) variable.  
-`function`: `variable`, but for functions.  
-`global`*: `variable` but for global variables.  
+`identifier`: Similar to a string, but without the quotes. Represents nothing out of context. Can represent a variable name, a function name, or any type.  
 `comparator`: Anything used to compare values in the `if` keyword.  
 `keyword`: Any existing keyword, built in or custom.  
 `relpos`: Relative Position. Like a number, but relative to whatever the current value is.  
-  
-Then there are some very specific ones:  
-`VariableManipulationType`: Either `add` or `set`. Used for `awaitkey` and `getkeys`.  
-`VariableDeclarationType`*: Either `var`, meaning variable, or `cmd`, meaning function. Only used in the deprecated `declare` statement, so can be considered unused.  
-`LineNumber`: Used by `jump`. Is a combined type, being either `number` or `relpos`.
+`group`: A container for multiple values. Each value can be a different type. Delimited by square brackets (`[]`), with a vertical line (`|`) separating items.  
 
-*Not used normally, but may be used in extensions.
-
-Extensions can add additional types, and assign a validator function to each.
+Extensions can add additional types, and optionally assign a validator function to each. Validators are described in the Types section of the Extensions page.
