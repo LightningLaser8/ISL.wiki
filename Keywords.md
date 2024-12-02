@@ -3,11 +3,18 @@
 ## Declaration / Creation
 Variables are created with static types, and must be declared before attempting to use them.
 ### Syntax
+
+`bool <name>`  
+Creates a variable with a value of `false`, and type `boolean`.  
+
 `number <name>`  
-Creates a variable with a value of 0, and type `number`.  
+Creates a variable with a value of `0`, and type `number`.  
 
 `string <name>`  
-Creates a variable with a value of "", and type `string`.  
+Creates a variable with a value of `""`, and type `string`.  
+
+`group <name>`  
+Creates a variable with a value of `[]`, and type `group`.  
 
 `var <name>`  
 Creates a variable with no value, and type `undefined`. This will create a warning on declaration. `var`-declared variables will take on the type of the first assigned value.
